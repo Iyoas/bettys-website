@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import { BlurFade } from "./ui/BlurFade";
 import { Quote, Landmark, HeartPulse, ShieldCheck, GraduationCap, Users, Search, ArrowDown } from "lucide-react";
 import { WhatsappLogo as WhatsappLogoIcon } from "@phosphor-icons/react";
@@ -99,7 +98,7 @@ export const ClientsPage = () => {
                 <div className="relative z-10">
                   <img
                     src="/images/betty-groep.png"
-                    alt="Betty werkt samen met een groep professionals"
+                    alt="Betty Teklemariam met deelnemers van een moedergroep"
                     className="w-full h-auto rounded-[24px] object-cover aspect-[4/3]"
                     onError={(e) => {
                       const img = e.currentTarget;
@@ -153,44 +152,26 @@ export const ClientsPage = () => {
         </div>
 
         <div className="container-custom space-y-8">
-          {CASE_IDS.map((id, i) => {
+          {CASE_IDS.map((id) => {
             const c = t(`cases.items.${id}`, { returnObjects: true }) as CaseData;
             return (
-              <Fragment key={id}>
-                <article className="bg-white rounded-[40px] p-6 sm:p-8 lg:p-12 shadow-[0px_4px_20px_rgba(0,0,0,0.03)] border border-neutral-100 space-y-8">
-                  <h3 className="text-2xl md:text-[32px] font-bold text-primary-500 leading-tight break-words hyphens-auto">{c.client}</h3>
-                  <div className="space-y-6 max-w-3xl">
-                    <div className="space-y-2">
-                      <p className="font-display font-bold text-primary-500 uppercase tracking-widest text-sm">{t("cases.situationLabel")}</p>
-                      <p className="text-lg text-neutral-700 leading-relaxed">{c.situation}</p>
-                    </div>
-                    <div className="space-y-2">
-                      <p className="font-display font-bold text-primary-500 uppercase tracking-widest text-sm">{t("cases.approachLabel")}</p>
-                      <p className="text-lg text-neutral-700 leading-relaxed">{c.approach}</p>
-                    </div>
-                    <div className="space-y-2">
-                      <p className="font-display font-bold text-primary-500 uppercase tracking-widest text-sm">{t("cases.resultLabel")}</p>
-                      <p className="text-lg text-neutral-700 leading-relaxed">{c.result}</p>
-                    </div>
+              <article key={id} className="bg-white rounded-[40px] p-6 sm:p-8 lg:p-12 shadow-[0px_4px_20px_rgba(0,0,0,0.03)] border border-neutral-100 space-y-8">
+                <h3 className="text-2xl md:text-[32px] font-bold text-primary-500 leading-tight break-words hyphens-auto">{c.client}</h3>
+                <div className="space-y-6 max-w-3xl">
+                  <div className="space-y-2">
+                    <p className="font-display font-bold text-primary-500 uppercase tracking-widest text-sm">{t("cases.situationLabel")}</p>
+                    <p className="text-lg text-neutral-700 leading-relaxed">{c.situation}</p>
                   </div>
-                </article>
-
-                {/* Rustpunt tussen de twee cases: één beeld uit de praktijk. Bewust
-                    smaller dan de kaarten (max-w-3xl) — het bronbestand is 550px breed. */}
-                {i === 0 && (
-                  <figure className="max-w-3xl mx-auto space-y-3 py-4">
-                    <img
-                      src="/images/betty-clients-groep.png"
-                      alt="Betty tijdens een bijeenkomst met een groep deelnemers in een bibliotheek"
-                      className="w-full h-auto rounded-[32px] object-cover aspect-[16/9]"
-                      loading="lazy"
-                    />
-                    <figcaption className="text-sm text-neutral-700 text-center">
-                      {t("cases.photoCaption")}
-                    </figcaption>
-                  </figure>
-                )}
-              </Fragment>
+                  <div className="space-y-2">
+                    <p className="font-display font-bold text-primary-500 uppercase tracking-widest text-sm">{t("cases.approachLabel")}</p>
+                    <p className="text-lg text-neutral-700 leading-relaxed">{c.approach}</p>
+                  </div>
+                  <div className="space-y-2">
+                    <p className="font-display font-bold text-primary-500 uppercase tracking-widest text-sm">{t("cases.resultLabel")}</p>
+                    <p className="text-lg text-neutral-700 leading-relaxed">{c.result}</p>
+                  </div>
+                </div>
+              </article>
             );
           })}
         </div>

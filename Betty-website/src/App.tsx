@@ -6,7 +6,7 @@
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useEffect, type ReactNode } from "react";
-import { Navbar, Hero, TrustedBy, Features, Services, About, Clients, Testimonials, Footer, ContactForm } from "./components/Sections";
+import { Navbar, Hero, TrustedBy, Features, ParentGroups, Services, About, Clients, Testimonials, Footer, ContactForm } from "./components/Sections";
 import { ServicesPage } from "./components/ServicesPage";
 import { AboutPage } from "./components/AboutPage";
 import { ClientsPage } from "./components/ClientsPage";
@@ -25,13 +25,15 @@ const HomePage = () => {
       <Hero />
       <TrustedBy />
       <Features />
+      <ParentGroups />
       <Services />
       <About />
       <Clients />
       <Testimonials />
       {/* Geen CTA-blok hier: het contactformulier hieronder vraagt al om dezelfde actie.
           De CTA staat wel op de subpagina's, die geen formulier hebben. */}
-      <ContactForm />
+      {/* Wit: de Testimonials erboven zijn grijs (achtergrondritme), de footer eronder ook. */}
+      <ContactForm variant="white" />
     </>
   );
 };

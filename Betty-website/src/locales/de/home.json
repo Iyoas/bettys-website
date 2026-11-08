@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Betty Teklemariam — interkulturelle Beraterin und Vermittlerin",
-    "description": "Betty Teklemariam ist interkulturelle Beraterin und Vermittlerin zwischen eritreischen Gemeinschaften und niederländischen Organisationen: Begleitung, kulturelle Vermittlung, kulturelle Übersetzung und Workshops."
+    "title": "Betty Teklemariam — Beraterin für die eritreische Gemeinschaft",
+    "description": "Betty Teklemariam hilft Gemeinden und Organisationen, eritreische Eltern, Frauen und Jugendliche zu erreichen: Müttergruppen, Vermittlung und Schulungen."
   },
   "hero": {
     "eyebrow": "Interkulturelle Beraterin und Mediatorin",
@@ -33,6 +33,30 @@
       }
     ]
   },
+  "groups": {
+    "heading": "Eritreische Eltern erreichen und begleiten",
+    "intro": "Viele Institutionen finden eritreische Eltern schwer erreichbar und wissen nicht, wie sie es angehen sollen. So bleibt eine ganze Gruppe unsichtbar, bis etwas schiefgeht. Mir gelingt dieser Kontakt: Ich spreche Tigrinya, kenne die Gemeinschaft von innen und weiß aus eigener Erfahrung, wie es ist, neu anzufangen.",
+    "body": "Danach begleite ich Eltern in Gruppen, etwa in Müttergruppen. Dort erwerben sie Wissen, tauschen Erfahrungen aus und finden Unterstützung beieinander. Gemeinsam mit Mix Support habe ich inzwischen in vier Gemeinden gearbeitet, darunter Zwijndrecht.",
+    "outcomesTitle": "Was es bewirkt",
+    "outcomes": [
+      "Mehr Wissen und Selbstvertrauen",
+      "Weniger Isolation",
+      "Mehr soziale Unterstützung",
+      "Mehr Teilhabe"
+    ],
+    "themesTitle": "Beispielthemen",
+    "themes": [
+      "Erziehung und Grenzen setzen",
+      "Erziehen zwischen zwei Kulturen",
+      "Kommunikation zwischen Eltern und Kindern",
+      "Psychische Gesundheit",
+      "Selbstständigkeit und Integration",
+      "Sensible Themen ansprechbar machen"
+    ],
+    "photoAlt": "Eritreische Mütter zeigen ihr Zertifikat des Elternkurses Opvoeden&Zo, im Hintergrund Betty",
+    "photoCaption": "Müttergruppe in Zwijndrecht, mit Mix Support: Die Teilnehmerinnen schließen den Elternkurs Opvoeden&Zo ab.",
+    "cta": "Mehr über Müttergruppen"
+  },
   "services": {
     "heading": "Meine Leistungen",
     "intro": "Praktische Unterstützung für Organisationen, die effektiv mit eritreischen Gemeinschaften zusammenarbeiten möchten.",
@@ -58,11 +82,11 @@
   },
   "about": {
     "heading": "Über mich",
-    "intro": "Bet-El Teklemariam, interkulturelle Beraterin, Mediatorin, Trainerin und Sozialpädagogin.",
+    "intro": "Ich bin Bet-El Teklemariam, für die meisten einfach Betty. Interkulturelle Beraterin, Mediatorin, Trainerin und Sozialpädagogin.",
     "bodyText": "In jungen Jahren bin ich aus Eritrea geflohen. Ich weiß aus eigener Erfahrung, wie viel es ausmacht, wenn einen jemand versteht in einer Umgebung, die neu für einen ist. Diese Erfahrung verbinde ich mit über 26 Jahren Arbeit in Begleitung, Jugendhilfe, Psychiatrie und im sozialen Bereich.",
-    "speaks": "Spricht",
+    "speaks": "Ich spreche",
     "languages": ["Niederländisch", "Tigrinya", "Deutsch", "Englisch"],
-    "readMore": "Mehr über Betty lesen",
+    "readMore": "Mehr über mich",
     "yearsBadgeNumber": "26+",
     "yearsBadgeLabel": "Jahre Erfahrung",
     "qualities": [
@@ -100,7 +124,7 @@
   },
   "testimonials": {
     "heading": "Was Auftraggeber sagen",
-    "intro": "Erfahrungen von Organisationen, die mit Betty zusammengearbeitet haben",
+    "intro": "Erfahrungen von Organisationen, die mit mir zusammengearbeitet haben",
     "items": [
       {
         "text": "Bet-El ist eine integre und sehr zuverlässige Fachkraft, die als kulturelle Vermittlerin eine wichtige Rolle einnimmt. Sie hält Absprachen konsequent ein, ist flexibel und liefert oft mehr als erwartet.",
@@ -121,7 +145,7 @@
   },
   "contactForm": {
     "heading": "Erzähl mir kurz, worum es geht",
-    "intro": "Für Begleitung, kulturelle Vermittlung, kulturelle Übersetzung oder einen Workshop – oder einfach, um deine Frage zu klären.",
+    "intro": "Für Begleitung, eine Müttergruppe, kulturelle Vermittlung, kulturelle Übersetzung oder einen Workshop – oder einfach, um deine Frage zu klären.",
     "directContact": "Lieber direkter Kontakt",
     "email": "E-Mail",
     "phone": "+31 6 39 24 41 84",
@@ -136,7 +160,7 @@
       "emailLabel": "E-Mail",
       "emailPlaceholder": "du@email.de",
       "message": "Nachricht",
-      "messagePlaceholder": "Womit kann Betty dir helfen?"
+      "messagePlaceholder": "Womit kann ich dir helfen?"
     },
     "submit": "Nachricht senden"
   }

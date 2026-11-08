@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Betty Teklemariam — intercultural advisor and mediator",
-    "description": "Betty Teklemariam is an intercultural advisor and mediator between Eritrean communities and Dutch organisations: guidance, cultural mediation, cultural translation and workshops."
+    "title": "Betty Teklemariam — intercultural advisor, Eritrean community",
+    "description": "Betty Teklemariam helps municipalities and organisations reach and support Eritrean parents, women and young people: mothers' groups, mediation and training."
   },
   "hero": {
     "eyebrow": "Intercultural advisor and mediator",
@@ -33,6 +33,30 @@
       }
     ]
   },
+  "groups": {
+    "heading": "Reaching and supporting Eritrean parents",
+    "intro": "Many institutions find Eritrean parents hard to reach and don't know how to go about it. So a whole group stays invisible, until something goes wrong. I can make that contact: I speak Tigrinya, know the community from the inside, and know from experience what it's like to start over.",
+    "body": "I then support parents in groups, such as mothers' groups. They gain knowledge, share experiences and find support in each other. Together with Mix Support I have now worked in four municipalities, including Zwijndrecht.",
+    "outcomesTitle": "What it achieves",
+    "outcomes": [
+      "More knowledge and self-confidence",
+      "Less isolation",
+      "More social support",
+      "More participation"
+    ],
+    "themesTitle": "Example themes",
+    "themes": [
+      "Parenting and setting boundaries",
+      "Parenting between two cultures",
+      "Communication between parents and children",
+      "Mental health",
+      "Self-reliance and integration",
+      "Making sensitive subjects discussable"
+    ],
+    "photoAlt": "Eritrean mothers showing their certificates from the Opvoeden&Zo parenting course, with Betty in the background",
+    "photoCaption": "Mothers' group in Zwijndrecht, with Mix Support: participants completing the Opvoeden&Zo parenting course.",
+    "cta": "More about mothers' groups"
+  },
   "services": {
     "heading": "My Services",
     "intro": "Practical support for organisations that want to work effectively with Eritrean communities.",
@@ -58,11 +82,11 @@
   },
   "about": {
     "heading": "About me",
-    "intro": "Bet-El Teklemariam, intercultural advisor, mediator, trainer and social pedagogue.",
+    "intro": "I'm Bet-El Teklemariam, Betty to most people. Intercultural advisor, mediator, trainer and social pedagogue.",
     "bodyText": "I fled Eritrea at a young age. I know from experience how much it means when someone understands you in a place that's new to you. I combine that experience with more than 26 years of work in guidance, youth care, psychiatry and the social domain.",
-    "speaks": "Speaks",
+    "speaks": "I speak",
     "languages": ["Dutch", "Tigrinya", "German", "English"],
-    "readMore": "Read more about Betty",
+    "readMore": "More about me",
     "yearsBadgeNumber": "26+",
     "yearsBadgeLabel": "years of experience",
     "qualities": [
@@ -100,7 +124,7 @@
   },
   "testimonials": {
     "heading": "What clients say",
-    "intro": "Experiences from organisations that have worked with Betty",
+    "intro": "Experiences from organisations that have worked with me",
     "items": [
       {
         "text": "Bet-El is an honest and highly reliable professional who plays an important role as a cultural connector. She consistently keeps her commitments, is flexible and often delivers more than expected.",
@@ -121,7 +145,7 @@
   },
   "contactForm": {
     "heading": "Tell me briefly what's going on",
-    "intro": "For guidance, cultural mediation, cultural translation or a workshop, or simply to explore your question.",
+    "intro": "For guidance, a mothers' group, cultural mediation, cultural translation or a workshop, or simply to explore your question.",
     "directContact": "Prefer direct contact",
     "email": "Email",
     "phone": "+31 6 39 24 41 84",
@@ -136,7 +160,7 @@
       "emailLabel": "Email",
       "emailPlaceholder": "you@email.com",
       "message": "Message",
-      "messagePlaceholder": "How can Betty help you?"
+      "messagePlaceholder": "How can I help you?"
     },
     "submit": "Send message"
   }

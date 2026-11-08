@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
-import { ArrowRight, Heart, Mail, Phone, Linkedin, Globe, Languages, ShieldCheck, Menu, X, Quote, Lightbulb, Handshake as HandshakeIcon, Waypoints as BridgeIcon, Presentation as PresentationIcon } from "lucide-react";
+import { ArrowRight, Heart, Mail, Phone, Linkedin, Globe, Languages, ShieldCheck, Menu, X, Quote, Lightbulb, UsersRound, HandHeart, Route, Handshake as HandshakeIcon, Waypoints as BridgeIcon, Presentation as PresentationIcon } from "lucide-react";
 import { WhatsappLogo as WhatsappLogoIcon } from "@phosphor-icons/react";
-import { useState, useEffect, useRef, type FormEvent } from "react";
+import { useState, useEffect, useRef, type FormEvent, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Marquee } from "./ui/Marquee";
 import { BlurFade } from "./ui/BlurFade";
@@ -35,6 +35,39 @@ export const HeroPhotoBlobs = () => (
       style={{ borderRadius: "40% 60% 45% 55% / 55% 45% 60% 40%" }}
     />
   </>
+);
+
+export type Topic = { label: string; icon: ReactNode };
+
+/**
+ * Compacte onderwerp-kaarten in een grid (design system §4, "Onderwerp-kaartengrid").
+ * Gedeeld door de dienst-secties op ServicesPage en de moedergroepen-sectie op Home.
+ * `gridClass` alleen overschrijven voor een smallere kolom; begin altijd bij grid-cols-1.
+ */
+export const TopicGrid = ({
+  title,
+  topics,
+  cardClass,
+  gridClass = "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"
+}: {
+  title: string;
+  topics: Topic[];
+  cardClass: string;
+  gridClass?: string;
+}) => (
+  <div className="space-y-6">
+    <p className="font-display text-sm font-bold text-primary-500 uppercase tracking-widest">{title}</p>
+    <div className={gridClass}>
+      {topics.map((topic) => (
+        <div key={topic.label} className={`${cardClass} w-full rounded-2xl p-4 flex items-center gap-3 h-full`}>
+          <div className="w-9 h-9 bg-secondary-100 rounded-full flex items-center justify-center shrink-0 text-primary-500">
+            {topic.icon}
+          </div>
+          <span className="text-sm font-medium text-neutral-800 leading-snug break-words">{topic.label}</span>
+        </div>
+      ))}
+    </div>
+  </div>
 );
 
 export const Navbar = () => {
@@ -329,6 +362,80 @@ export const Features = () => {
   );
 };
 
+/**
+ * Eritrese ouders bereiken en begeleiden — Betty's onderscheidende kracht, en het antwoord
+ * op de "kloof" uit de Waarom-sectie hierboven. Inhoud: feedback van Monique Haveman
+ * (Mix Support) en Domenica, nov. 2026 — zie docs/betty-profiel.md §13.
+ *
+ * De foto is de moedergroep in Zwijndrecht. Die stond eerder als rustpunt tussen de SCP- en
+ * VOZ-case op de Opdrachtgevers-pagina, maar hoorde bij geen van beide; hier past hij wél.
+ * Contentfoto-patroon (design system §6): geen blobs, geen kader, aspect-ratio afgestemd op
+ * het bronbestand (2048×1271 ≈ 8:5).
+ */
+export const ParentGroups = () => {
+  const { t } = useTranslation("home");
+  const { goTo } = useLangNav();
+  const outcomeIcons = [Lightbulb, UsersRound, HandHeart, Route];
+  const outcomes = t("groups.outcomes", { returnObjects: true }) as string[];
+  const themes = t("groups.themes", { returnObjects: true }) as string[];
+
+  return (
+    <section className="py-20 lg:py-28 bg-neutral-50">
+      <div className="container-custom space-y-4 mb-12 lg:mb-16">
+        <h2 className="text-[38px] font-bold text-primary-400 leading-tight">{t("groups.heading")}</h2>
+        <p className="text-lg text-neutral-700 leading-[30px] max-w-3xl">
+          {t("groups.intro")}
+        </p>
+      </div>
+
+      <div className="container-custom grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+        <figure className="space-y-3 lg:sticky lg:top-32">
+          <img
+            src="/images/betty-clients-groep.png"
+            alt={t("groups.photoAlt")}
+            className="w-full h-auto rounded-[32px] object-cover aspect-[8/5]"
+            loading="lazy"
+          />
+          <figcaption className="text-sm text-neutral-700">{t("groups.photoCaption")}</figcaption>
+        </figure>
+
+        <div className="space-y-8">
+          <p className="text-lg text-neutral-800 leading-[32px]">{t("groups.body")}</p>
+
+          <TopicGrid
+            title={t("groups.outcomesTitle")}
+            cardClass="bg-white"
+            gridClass="grid grid-cols-1 sm:grid-cols-2 gap-3"
+            topics={outcomes.map((label, i) => {
+              const Icon = outcomeIcons[i % outcomeIcons.length];
+              return { label, icon: <Icon size={18} strokeWidth={1.5} /> };
+            })}
+          />
+
+          <div className="space-y-4">
+            <p className="font-display text-sm font-bold text-primary-500 uppercase tracking-widest">{t("groups.themesTitle")}</p>
+            <div className="flex flex-wrap gap-3">
+              {themes.map((theme) => (
+                <span key={theme} className="bg-white px-5 py-2 rounded-full text-sm text-neutral-700 border border-neutral-100 font-medium">
+                  {theme}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <button
+            onClick={() => goTo("services", "moedergroepen")}
+            className="w-fit bg-white text-primary-500 px-8 py-4 rounded-full font-display font-medium text-lg inline-flex items-center gap-2 hover:brightness-95 transition-all cursor-pointer"
+          >
+            {t("groups.cta")}
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+};
+
 export const Services = () => {
   const { t } = useTranslation("home");
   const { goTo } = useLangNav();
@@ -341,7 +448,7 @@ export const Services = () => {
   const items = t("services.items", { returnObjects: true }) as { title: string; desc: string }[];
 
   return (
-    <section id="diensten" className="py-28 bg-neutral-50">
+    <section id="diensten" className="py-28 bg-white">
       <div className="container-custom space-y-4 mb-16">
         <h2 className="text-[38px] font-bold text-primary-400">{t("services.heading")}</h2>
         <p className="text-lg text-neutral-700 max-w-2xl">
@@ -351,7 +458,7 @@ export const Services = () => {
 
       <div className="container-custom grid md:grid-cols-2 gap-8">
         {items.map((s, i) => (
-          <div key={i} className="bg-white p-8 rounded-[32px] shadow-[0px_0px_4px_rgba(27,28,29,0.04)] flex flex-col justify-between gap-8">
+          <div key={i} className="bg-neutral-50 p-8 rounded-[32px] shadow-[0px_0px_4px_rgba(27,28,29,0.04)] flex flex-col justify-between gap-8">
             <div className="space-y-8">
               <div className="w-16 h-16 bg-primary-500 rounded-full flex items-center justify-center">
                 {icons[i]}
@@ -363,7 +470,7 @@ export const Services = () => {
             </div>
             <button
               onClick={() => goTo("services")}
-              className="self-start bg-neutral-50 px-8 py-4 rounded-full text-primary-500 font-display font-medium text-lg flex items-center gap-2 hover:brightness-95 transition-all cursor-pointer"
+              className="self-start bg-white px-8 py-4 rounded-full text-primary-500 font-display font-medium text-lg flex items-center gap-2 hover:brightness-95 transition-all cursor-pointer"
             >
               {t("services.viewService")}
               <ArrowRight className="w-4 h-4" />
@@ -387,7 +494,7 @@ export const About = () => {
   const languagesList = t("about.languages", { returnObjects: true }) as string[];
 
   return (
-    <section id="over-mij" className="py-28 bg-white">
+    <section id="over-mij" className="py-28 bg-neutral-50">
       <div className="container-custom space-y-4 mb-16">
         <h2 className="text-[38px] font-bold text-primary-400">{t("about.heading")}</h2>
         <p className="text-lg text-neutral-700 max-w-2xl">
@@ -418,7 +525,7 @@ export const About = () => {
             <p className="font-display text-xs font-bold text-primary-500 uppercase tracking-[0.18em]">{t("about.speaks")}</p>
             <div className="flex flex-wrap gap-2">
               {languagesList.map((taal) => (
-                <span key={taal} className="rounded-full bg-primary-50 px-4 py-1.5 text-sm font-medium text-primary-500">
+                <span key={taal} className="rounded-full bg-white px-4 py-1.5 text-sm font-medium text-primary-500">
                   {taal}
                 </span>
               ))}
@@ -427,7 +534,7 @@ export const About = () => {
 
           <button
             onClick={() => goTo("about")}
-            className="w-fit bg-neutral-50 text-primary-500 px-8 py-4 rounded-full font-display font-medium text-lg inline-flex items-center gap-2 hover:brightness-95 transition-all cursor-pointer"
+            className="w-fit bg-white text-primary-500 px-8 py-4 rounded-full font-display font-medium text-lg inline-flex items-center gap-2 hover:brightness-95 transition-all cursor-pointer"
           >
             {t("about.readMore")}
             <ArrowRight className="w-4 h-4" />
@@ -439,7 +546,7 @@ export const About = () => {
         {qualities.map((q, i) => (
           <div
             key={q.title}
-            className="bg-neutral-50 p-8 rounded-[32px] shadow-[0px_2px_4px_rgba(27,28,29,0.04)] space-y-6 transition duration-200 hover:-translate-y-1"
+            className="bg-white p-8 rounded-[32px] shadow-[0px_2px_4px_rgba(27,28,29,0.04)] space-y-6 transition duration-200 hover:-translate-y-1"
           >
             <div className="w-12 h-12 bg-primary-500 rounded-full flex items-center justify-center">
               {icons[i]}
@@ -461,7 +568,7 @@ export const Clients = () => {
   const items = t("clients.items", { returnObjects: true }) as { name: string; tag: string; desc: string }[];
 
   return (
-    <section id="opdrachtgevers" className="py-28 bg-neutral-50">
+    <section id="opdrachtgevers" className="py-28 bg-white">
       <div className="container-custom space-y-4 mb-16">
         <h2 className="text-[38px] font-bold text-primary-400">{t("clients.heading")}</h2>
         <p className="text-lg text-neutral-700 max-w-2xl">
@@ -473,7 +580,7 @@ export const Clients = () => {
         {items.map((c) => (
           <div
             key={c.name}
-            className="flex flex-col bg-white p-6 rounded-[32px] shadow-[0px_2px_4px_rgba(27,28,29,0.04)] transition duration-200 hover:-translate-y-1"
+            className="flex flex-col bg-neutral-50 p-6 rounded-[32px] shadow-[0px_2px_4px_rgba(27,28,29,0.04)] transition duration-200 hover:-translate-y-1"
           >
             <div className="flex justify-end">
               <span className="bg-primary-500 text-secondary-300 px-6 py-2 rounded-full text-sm font-medium">
@@ -487,7 +594,7 @@ export const Clients = () => {
             <div className="mt-auto pt-8">
               <button
                 onClick={() => goTo("clients", "case-detail")}
-                className="bg-neutral-50 px-8 py-4 rounded-full text-primary-500 font-display font-medium text-lg inline-flex items-center gap-2 hover:brightness-95 transition-all cursor-pointer"
+                className="bg-white px-8 py-4 rounded-full text-primary-500 font-display font-medium text-lg inline-flex items-center gap-2 hover:brightness-95 transition-all cursor-pointer"
               >
                 {t("clients.viewCase")}
                 <ArrowRight className="w-4 h-4" />
@@ -500,7 +607,7 @@ export const Clients = () => {
       <div className="container-custom mt-12">
         <button
           onClick={() => goTo("clients")}
-          className="w-fit bg-white text-primary-500 px-8 py-4 rounded-full font-display font-medium text-lg inline-flex items-center gap-2 hover:brightness-95 transition-all cursor-pointer"
+          className="w-fit bg-neutral-50 text-primary-500 px-8 py-4 rounded-full font-display font-medium text-lg inline-flex items-center gap-2 hover:brightness-95 transition-all cursor-pointer"
         >
           {t("clients.viewAll")}
           <ArrowRight className="w-4 h-4" />
@@ -515,7 +622,7 @@ export const Testimonials = () => {
   const items = t("testimonials.items", { returnObjects: true }) as { text: string; name: string; sub?: string }[];
 
   return (
-    <section className="py-28 bg-white">
+    <section className="py-28 bg-neutral-50">
       <div className="container-custom text-center space-y-2 mb-16">
         <h2 className="text-[38px] font-bold text-primary-400">{t("testimonials.heading")}</h2>
         <p className="text-lg text-neutral-700">{t("testimonials.intro")}</p>
@@ -524,7 +631,7 @@ export const Testimonials = () => {
       <div className="container-custom">
         <div className="grid md:grid-cols-3 gap-8">
           {items.map((t2, i) => (
-            <div key={i} className="bg-neutral-50 p-8 rounded-[32px] shadow-[0px_2px_4px_rgba(27,28,29,0.04)] flex flex-col justify-between gap-8 text-center">
+            <div key={i} className="bg-white p-8 rounded-[32px] shadow-[0px_2px_4px_rgba(27,28,29,0.04)] flex flex-col justify-between gap-8 text-center">
               <div className="space-y-4">
                 <Quote className="w-7 h-7 text-neutral-400 mx-auto" aria-hidden="true" />
                 <p className="text-lg text-neutral-700 italic leading-[36px]">

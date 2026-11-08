@@ -1,12 +1,12 @@
 {
   "meta": {
     "title": "Services from Betty Teklemariam, cultural advisor",
-    "description": "Guidance, cultural mediation, cultural translation and training around the Eritrean community. For municipalities, healthcare, youth care, education and NGOs."
+    "description": "Guidance, mothers' groups, cultural mediation, cultural translation and training around the Eritrean community. For municipalities, healthcare, youth care and education."
   },
   "hero": {
     "eyebrow": "Intercultural advisor and mediator",
     "title": "What I do for your organisation",
-    "intro": "I offer guidance, cultural mediation, cultural translation and workshops for anyone who works or lives alongside Eritrean communities.",
+    "intro": "I offer guidance, mothers' groups, cultural mediation, cultural translation and workshops for anyone who works or lives alongside Eritrean communities.",
     "ctaJump": "To the services"
   },
   "jumpNav": {
@@ -17,6 +17,11 @@
       "name": "Guidance",
       "description": "Culturally sensitive guidance for Eritrean clients and families, and support for professionals on parenting, family and safety issues.",
       "serviceType": "Culturally sensitive guidance"
+    },
+    "moedergroepen": {
+      "name": "Mothers' groups",
+      "description": "Mothers' groups and group sessions for Eritrean parents, commissioned by municipalities and organisations: knowledge, mutual support and participation.",
+      "serviceType": "Group support"
     },
     "culturele-bemiddeling": {
       "name": "Cultural mediation",
@@ -36,8 +41,8 @@
   },
   "begeleiding": {
     "title": "Guidance",
-    "intro": "Professionals call in Betty when a case involving an Eritrean client or family gets stuck. As a social pedagogue, she guides the family herself and thinks along with the team working on it — including around parenting questions, safety concerns and trauma.",
-    "topicsTitle": "What Betty does, specifically",
+    "intro": "Professionals call me in when a case involving an Eritrean client or family gets stuck. As a social pedagogue, I guide the family myself and think along with the team working on it — including around parenting questions, safety concerns and trauma.",
+    "topicsTitle": "What I do, specifically",
     "topics": [
       "Culturally sensitive family and parenting guidance",
       "Strengthening communication between parents and young people",
@@ -50,10 +55,31 @@
     "audience": ["Municipalities", "Youth care", "Safe at Home (Veilig Thuis)", "NGOs"],
     "cta": "Discuss guidance"
   },
+  "moedergroepen": {
+    "title": "Mothers' groups",
+    "intro": "Many municipalities and organisations find Eritrean parents hard to reach. I do reach them, and bring them together in mothers' groups and other group sessions. There they gain knowledge, share experiences and find support in each other, so they become less isolated and take part more.",
+    "topicsTitle": "Example themes",
+    "topics": [
+      "Parenting and setting boundaries",
+      "Parenting between two cultures",
+      "Communication between parents and children",
+      "Mental health and dealing with trauma",
+      "Making sensitive subjects discussable",
+      "Self-reliance, participation and integration"
+    ],
+    "outcomesTitle": "What it achieves",
+    "outcomes": [
+      "More knowledge and self-confidence",
+      "Less isolation",
+      "More social support",
+      "More participation"
+    ],
+    "cta": "Discuss a mothers' group"
+  },
   "culturele-bemiddeling": {
     "title": "Cultural mediation",
-    "intro": "An invisible gap often opens up between organisations and newcomers. Betty steps in when professionals and Eritrean clients aren't reaching each other, and clarifies what's meant on both sides — in language, but also in behaviour, expectations and context.",
-    "topicsTitle": "What Betty does, specifically",
+    "intro": "An invisible gap often opens up between organisations and newcomers. I step in when professionals and Eritrean clients aren't reaching each other, and clarify what's meant on both sides — in language, but also in behaviour, expectations and context.",
+    "topicsTitle": "What I do, specifically",
     "topics": [
       "Joining conversations with clients and families",
       "Mediating in complex cases",
@@ -68,8 +94,8 @@
   },
   "culturele-vertaling": {
     "title": "Cultural translation",
-    "intro": "Policy, information campaigns and research only reach Eritrean audiences if the tone and explanation are right. Betty reviews the material, interprets the cultural meaning behind the words, and says what needs to change — including for taboo subjects where a standard text falls short.",
-    "topicsTitle": "What Betty does, specifically",
+    "intro": "Policy, information campaigns and research only reach Eritrean audiences if the tone and explanation are right. I review the material, interpret the cultural meaning behind the words, and say what needs to change — including for taboo subjects where a standard text falls short.",
+    "topicsTitle": "What I do, specifically",
     "topics": [
       "Cultural interpretation of communication and policy",
       "Advice on information materials and projects",
@@ -84,7 +110,7 @@
   },
   "workshops-voorlichting": {
     "title": "Workshops & training",
-    "intro": "Betty trains teams that work with Eritrean communities. She combines cultural interpretation with 26 years of practice, so a team knows afterwards what it can do differently in a real case.",
+    "intro": "I train teams that work with Eritrean communities, combining cultural interpretation with 26 years of practice, so a team knows afterwards what it can do differently in a real case.",
     "topicsTitle": "Possible topics",
     "topics": [
       "The Eritrean community in the Netherlands and the migration context",
@@ -100,7 +126,7 @@
   },
   "custom": {
     "title": "Tailored collaboration",
-    "intro": "Not every question fits neatly into one of these four services. Betty combines training, advice and guidance where needed, thinks along on individual cases as well as longer trajectories, and tailors the approach to how your organisation works.",
+    "intro": "Not every question fits neatly into one of these five services. I combine training, advice and guidance where needed, think along on individual cases as well as longer trajectories, and tailor the approach to how your organisation works.",
     "cta": "Discuss your question"
   },
   "werkwijze": {
@@ -113,11 +139,11 @@
       },
       {
         "title": "Determining the approach",
-        "desc": "Together we choose what fits: guidance, mediation, cultural translation or a workshop, or a combination."
+        "desc": "Together we choose what fits: guidance, a mothers' group, mediation, cultural translation or a workshop, or a combination."
       },
       {
         "title": "Execution",
-        "desc": "Betty carries it out and stays in touch along the way with your team, chain partners or the family."
+        "desc": "I carry it out and stay in touch along the way with your team, chain partners or the family."
       },
       {
         "title": "Follow-up",

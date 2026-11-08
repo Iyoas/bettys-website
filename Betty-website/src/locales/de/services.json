@@ -1,12 +1,12 @@
 {
   "meta": {
     "title": "Leistungen von Betty Teklemariam, interkulturelle Beraterin",
-    "description": "Begleitung, kulturelle Vermittlung, kulturelle Übersetzung und Schulung rund um die eritreische Gemeinschaft. Für Gemeinden, Pflege, Jugendhilfe, Bildung und NGOs."
+    "description": "Begleitung, Müttergruppen, kulturelle Vermittlung, kulturelle Übersetzung und Schulung rund um die eritreische Gemeinschaft. Für Gemeinden, Pflege, Jugendhilfe und Bildung."
   },
   "hero": {
     "eyebrow": "Interkulturelle Beraterin und Mediatorin",
     "title": "Was ich für deine Organisation tue",
-    "intro": "Ich biete Begleitung, kulturelle Vermittlung, kulturelle Übersetzung und Workshops für alle, die mit eritreischen Gemeinschaften arbeiten oder leben.",
+    "intro": "Ich biete Begleitung, Müttergruppen, kulturelle Vermittlung, kulturelle Übersetzung und Workshops für alle, die mit eritreischen Gemeinschaften arbeiten oder leben.",
     "ctaJump": "Zu den Leistungen"
   },
   "jumpNav": {
@@ -17,6 +17,11 @@
       "name": "Begleitung",
       "description": "Kultursensible Begleitung eritreischer Klientinnen und Klienten sowie Familien, und Unterstützung von Fachkräften bei Erziehungs-, Familien- und Sicherheitsfragen.",
       "serviceType": "Kultursensible Begleitung"
+    },
+    "moedergroepen": {
+      "name": "Müttergruppen",
+      "description": "Müttergruppen und Gruppentreffen für eritreische Eltern im Auftrag von Gemeinden und Organisationen: Wissen, gegenseitige Unterstützung und Teilhabe.",
+      "serviceType": "Gruppenbegleitung"
     },
     "culturele-bemiddeling": {
       "name": "Kulturelle Vermittlung",
@@ -36,8 +41,8 @@
   },
   "begeleiding": {
     "title": "Begleitung",
-    "intro": "Fachkräfte holen Betty hinzu, wenn ein Fall mit einer eritreischen Klientin, einem Klienten oder einer Familie ins Stocken gerät. Als Sozialpädagogin begleitet sie die Familie selbst und denkt gleichzeitig mit dem betreuenden Team mit – auch bei Erziehungsfragen, Unsicherheit und Trauma.",
-    "topicsTitle": "Was Betty konkret tut",
+    "intro": "Fachkräfte holen mich hinzu, wenn ein Fall mit einer eritreischen Klientin, einem Klienten oder einer Familie ins Stocken gerät. Als Sozialpädagogin begleite ich die Familie selbst und denke gleichzeitig mit dem betreuenden Team mit – auch bei Erziehungsfragen, Unsicherheit und Trauma.",
+    "topicsTitle": "Was ich konkret tue",
     "topics": [
       "Kultursensible Familien- und Erziehungsbegleitung",
       "Kommunikation zwischen Eltern und Jugendlichen stärken",
@@ -50,10 +55,31 @@
     "audience": ["Gemeinden", "Jugendhilfe", "Veilig Thuis (Kinderschutz)", "NGOs"],
     "cta": "Begleitung besprechen"
   },
+  "moedergroepen": {
+    "title": "Müttergruppen",
+    "intro": "Viele Gemeinden und Organisationen finden eritreische Eltern schwer erreichbar. Ich erreiche sie und bringe sie in Müttergruppen und anderen Gruppentreffen zusammen. Dort erwerben sie Wissen, tauschen Erfahrungen aus und finden Unterstützung beieinander, sodass sie weniger isoliert sind und stärker teilhaben.",
+    "topicsTitle": "Beispielthemen",
+    "topics": [
+      "Erziehung und Grenzen setzen",
+      "Erziehen zwischen zwei Kulturen",
+      "Kommunikation zwischen Eltern und Kindern",
+      "Psychische Gesundheit und Umgang mit Trauma",
+      "Sensible Themen ansprechbar machen",
+      "Selbstständigkeit, Teilhabe und Integration"
+    ],
+    "outcomesTitle": "Was es bewirkt",
+    "outcomes": [
+      "Mehr Wissen und Selbstvertrauen",
+      "Weniger Isolation",
+      "Mehr soziale Unterstützung",
+      "Mehr Teilhabe"
+    ],
+    "cta": "Müttergruppe besprechen"
+  },
   "culturele-bemiddeling": {
     "title": "Kulturelle Vermittlung",
-    "intro": "Zwischen Organisationen und Neuankömmlingen entsteht oft eine unsichtbare Kluft. Betty ist dabei, wenn Fachkräfte und eritreische Klientinnen und Klienten sich nicht erreichen, und macht deutlich, was auf beiden Seiten gemeint ist – sprachlich, aber auch im Verhalten, in Erwartungen und im Kontext.",
-    "topicsTitle": "Was Betty konkret tut",
+    "intro": "Zwischen Organisationen und Neuankömmlingen entsteht oft eine unsichtbare Kluft. Ich bin dabei, wenn Fachkräfte und eritreische Klientinnen und Klienten sich nicht erreichen, und mache deutlich, was auf beiden Seiten gemeint ist – sprachlich, aber auch im Verhalten, in Erwartungen und im Kontext.",
+    "topicsTitle": "Was ich konkret tue",
     "topics": [
       "Teilnahme an Gesprächen mit Klientinnen, Klienten und Familien",
       "Vermitteln bei komplexen Fällen",
@@ -68,8 +94,8 @@
   },
   "culturele-vertaling": {
     "title": "Kulturelle Übersetzung",
-    "intro": "Politik, Aufklärung und Forschung erreichen eritreische Zielgruppen nur, wenn Ton und Erklärung stimmen. Betty liest mit, deutet die kulturelle Bedeutung hinter den Worten und sagt, was anders sein muss – auch bei Tabuthemen, bei denen ein Standardtext nicht ausreicht.",
-    "topicsTitle": "Was Betty konkret tut",
+    "intro": "Politik, Aufklärung und Forschung erreichen eritreische Zielgruppen nur, wenn Ton und Erklärung stimmen. Ich lese mit, deute die kulturelle Bedeutung hinter den Worten und sage, was anders sein muss – auch bei Tabuthemen, bei denen ein Standardtext nicht ausreicht.",
+    "topicsTitle": "Was ich konkret tue",
     "topics": [
       "Kulturelle Einordnung von Kommunikation und Politik",
       "Beratung bei Aufklärungsmaterial und Projekten",
@@ -84,7 +110,7 @@
   },
   "workshops-voorlichting": {
     "title": "Workshops & Aufklärung",
-    "intro": "Betty schult Teams, die mit eritreischen Gemeinschaften arbeiten. Sie verbindet kulturelle Einordnung mit 26 Jahren Praxiserfahrung, sodass ein Team hinterher weiß, was es in einem konkreten Fall anders machen kann.",
+    "intro": "Ich schule Teams, die mit eritreischen Gemeinschaften arbeiten. Dabei verbinde ich kulturelle Einordnung mit 26 Jahren Praxiserfahrung, sodass ein Team hinterher weiß, was es in einem konkreten Fall anders machen kann.",
     "topicsTitle": "Mögliche Themen",
     "topics": [
       "Die eritreische Gemeinschaft in den Niederlanden und der Migrationskontext",
@@ -100,7 +126,7 @@
   },
   "custom": {
     "title": "Maßgeschneiderte Zusammenarbeit",
-    "intro": "Nicht jede Frage passt in eine dieser vier Leistungen. Betty kombiniert Schulung, Beratung und Begleitung, wo nötig, denkt bei einzelnen Fällen ebenso mit wie bei längeren Prozessen, und stimmt die Vorgehensweise auf die Arbeitsweise deiner Organisation ab.",
+    "intro": "Nicht jede Frage passt in eine dieser fünf Leistungen. Ich kombiniere Schulung, Beratung und Begleitung, wo nötig, denke bei einzelnen Fällen ebenso mit wie bei längeren Prozessen, und stimme die Vorgehensweise auf die Arbeitsweise deiner Organisation ab.",
     "cta": "Deine Frage besprechen"
   },
   "werkwijze": {
@@ -113,11 +139,11 @@
       },
       {
         "title": "Vorgehen festlegen",
-        "desc": "Gemeinsam wählen wir, was passt: Begleitung, Vermittlung, kulturelle Übersetzung oder ein Workshop – oder eine Kombination."
+        "desc": "Gemeinsam wählen wir, was passt: Begleitung, eine Müttergruppe, Vermittlung, kulturelle Übersetzung oder ein Workshop – oder eine Kombination."
       },
       {
         "title": "Umsetzung",
-        "desc": "Betty setzt es um und stimmt sich unterwegs mit deinem Team, Kettenpartnern oder der Familie ab."
+        "desc": "Ich setze es um und stimme mich unterwegs mit deinem Team, Kettenpartnern oder der Familie ab."
       },
       {
         "title": "Rückmeldung",

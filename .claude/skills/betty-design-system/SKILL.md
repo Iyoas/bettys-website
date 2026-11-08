@@ -56,7 +56,7 @@ Beide fonts worden geladen via een Google Fonts `@import` bovenaan `index.css` �
 - H2-patroon (sectiekoppen): `text-[38px] font-bold text-primary-400 leading-tight`. De eerdere uitzondering (Werkwijze-koppen op `text-primary-500`) is opgeheven — alle sectiekoppen op de subpagina's volgen nu dit ene patroon. Uitzondering blijft de H2 in het donkere `<CTA />`-blok: die is `text-secondary-300` op de groene achtergrond.
 - Body/intro-tekst: `text-lg text-neutral-700 leading-[30px]` (of `leading-relaxed`)
 - Card-/beschrijvingstekst: `text-neutral-800 leading-[32px]`
-- Labels/eyebrows (bijv. "Wat Betty concreet doet"): `font-display text-sm font-bold text-primary-500 uppercase tracking-widest` (soms `tracking-[0.2em]`, bijv. bij "Samenwerkingen met" in TrustedBy)
+- Labels/eyebrows (bijv. "Wat ik concreet doe"): `font-display text-sm font-bold text-primary-500 uppercase tracking-widest` (soms `tracking-[0.2em]`, bijv. bij "Samenwerkingen met" in TrustedBy)
 
 ## 3. Spacing & vormen
 
@@ -112,7 +112,7 @@ Groene ronde bullet met wit vinkje-icoon (`CheckCircle2` uit lucide-react) in ee
 
 **Titel-underline** (nieuw, volgt op een H2 binnen een dienst-sectie): klein lime streepje, geen brede balk — `h-1 w-16 bg-secondary-300 rounded-full`, direct onder de titel in dezelfde `space-y-5`-wrapper.
 
-**Onderwerp-kaartengrid** (nieuw, `TopicGrid`-component in `ServicesPage.tsx`, vervangt de vinkjeslijst voor "Wat Betty concreet doet" / "Mogelijke onderwerpen"): compacte kaarten met een klein rond icoon-badge + tekst ernaast, in een responsive grid:
+**Onderwerp-kaartengrid** (`TopicGrid`-component, sinds nov. 2026 geëxporteerd uit `Sections.tsx` omdat ook de moedergroepen-sectie op Home hem gebruikt; vervangt de vinkjeslijst voor "Wat ik concreet doe" / "Mogelijke onderwerpen"): compacte kaarten met een klein rond icoon-badge + tekst ernaast, in een responsive grid:
 ```
 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3
 ```
@@ -158,7 +158,7 @@ Dit is vastgesteld in twee testrondes waarin vorm, positie, kleur en dekking los
 
 De blobs blijven op **alle vijf** hero's staan, niet alleen op de homepage: ze zijn het element dat de vijf hero's als één familie laat lezen, en bij deze lage dekking kosten ze geen aandacht. Wijzig dekking of offsets niet zonder opnieuw te screenshotten op beide breakpoints.
 
-**Dienst-sectiepatroon** (ServicesPage, herzien — geen foto meer): full-width, één kolom, `container-custom space-y-12`. Vaste volgorde: categorie-eyebrow-badge → titel + lime underline → korte intro-alinea (max-w-3xl, 2-3 zinnen) → Onderwerp-kaartengrid ("Wat Betty concreet doet"/"Mogelijke onderwerpen") → doelgroep-tags ("Geschikt voor"/"Inzetbaar bij"/"Ondersteunt bij"/"Voor wie") → CTA-knop. Elke sectie heeft `scroll-mt-28` (voor de sticky navbar bij anchor-scroll) en alterneert `bg-neutral-50`/`bg-white` tussen diensten voor ritme; de kaarten in de grid gebruiken steeds de tegenovergestelde kleur van hun sectie. Foto's zijn bewust verwijderd uit dit patroon (voorheen tweekoloms foto+content) — voeg geen foto terug toe zonder expliciet akkoord.
+**Dienst-sectiepatroon** (ServicesPage, herzien — geen foto meer): full-width, één kolom, `container-custom space-y-12`. Vaste volgorde: titel (met `break-words hyphens-auto`) + lime underline → korte intro-alinea (max-w-3xl, 2-3 zinnen) → Onderwerp-kaartengrid ("Wat ik concreet doe"/"Mogelijke onderwerpen"/"Voorbeelden van thema's") → tag-rij ("Geschikt voor"/"Inzetbaar bij"/"Ondersteunt bij"/"Voor wie", bij Moedergroepen "Wat het oplevert") → CTA-knop. Alle vijf diensten renderen via één `ServiceSection`-component; welke tag-rij een dienst toont staat in `TAGS_KEY`. Elke sectie heeft `scroll-mt-28` (voor de sticky navbar bij anchor-scroll). Het achtergrondritme komt uit `rhythm(index)` en loopt door tot en met Samenwerking op maat en Werkwijze: mobiel begint het grijs (onder de witte jump-nav), desktop wit (onder de grijze hero), daarom zijn de twee tegengesteld. Kaarten, tags en knoppen krijgen steeds de tegenovergestelde kleur van hun sectie. Een dienst toevoegen = id in `SERVICE_IDS` + `TAGS_KEY` + `TOPIC_ICONS` + `JUMP_NAV_ICONS` + locale-teksten in nl/en/de; het ritme schuift vanzelf mee (ook de Werkwijze-kaarten, die wit/grijs omdraaien met hun sectie). Foto's zijn bewust verwijderd uit dit patroon (voorheen tweekoloms foto+content) — voeg geen foto terug toe zonder expliciet akkoord.
 
 **Jump-nav** (nieuw, ServicesPage — vervangt het oude "Diensten in één oogopslag"-kaartenoverzicht): compacte pill-rij direct onder de hero, één per dienst, alleen icoon + titel (geen beschrijving, om duplicatie met de homepage-teaser en de verdieping verderop te vermijden):
 ```
@@ -240,21 +240,19 @@ De site gebruikte twee icon-libraries door elkaar: `lucide-react` en `@phosphor-
 
 | Pagina | Status | Bestand |
 |---|---|---|
-| Home | Structureel compleet (Hero, TrustedBy, Features, Services-teaser, About-teaser, Clients-teaser, Testimonials, ContactForm). Testimonials tonen de drie geverifieerde quotes uit `betty-profiel.md` §9; de Clients-teaser toont nog **2** organisaties — alleen die met een uitgeschreven case (SCP en VOZ), omdat de "Bekijk case"-knop daarheen linkt | `src/components/Sections.tsx` |
-| Diensten | Compleet — jump-nav + 4 diensten (Begeleiding, Culturele bemiddeling, Culturele vertaling, Workshops & voorlichting) in het full-width kaartengrid-patroon, + Samenwerking op maat (lichte sectie) + Werkwijze + afsluitende `<CTA />`. Geen foto's en geen eyebrow-badges meer in de dienst-secties. De gevoelige thema's uit `betty-profiel.md` §6-C zijn als losse kaarten in de TopicGrids verweven, zonder eigen kop | `src/components/ServicesPage.tsx` |
+| Home | Structureel compleet (Hero, TrustedBy, Features, **ParentGroups** "Eritrese ouders bereiken en begeleiden", Services-teaser, About-teaser, Clients-teaser, Testimonials, ContactForm). ParentGroups (nov. 2026, bron: `betty-profiel.md` §13) is het antwoord op de "kloof" uit Features: waarom Betty de groep wél bereikt, moedergroepen, wat het oplevert en voorbeeldthema's, met de Zwijndrecht-foto als contentfoto. Achtergrondritme: Features wit → ParentGroups grijs → Services wit → About grijs → Clients wit → Testimonials grijs → ContactForm `variant="white"` → footer grijs. Testimonials tonen de drie geverifieerde quotes uit `betty-profiel.md` §9; de Clients-teaser toont nog **2** organisaties — alleen die met een uitgeschreven case (SCP en VOZ), omdat de "Bekijk case"-knop daarheen linkt | `src/components/Sections.tsx` |
+| Diensten | Compleet — jump-nav + 5 diensten (Begeleiding, Moedergroepen, Culturele bemiddeling, Culturele vertaling, Workshops & voorlichting) in het full-width kaartengrid-patroon, + Samenwerking op maat (lichte sectie) + Werkwijze + afsluitende `<CTA />`. Geen foto's en geen eyebrow-badges meer in de dienst-secties. De gevoelige thema's uit `betty-profiel.md` §6-C zijn als losse kaarten in de TopicGrids verweven, zonder eigen kop | `src/components/ServicesPage.tsx` |
 | Over mij | **Compleet** — Hero met staand portret + functie-regel, Mijn verhaal (met sticky motto-card), tijdlijn, expertise-grid, Opleiding & talen, Missie (lichte sectie) en `<CTA />`. Alles in de ik-vorm | `src/components/AboutPage.tsx` |
-| Opdrachtgevers | Compleet — Hero, doelgroepen-grid (6 kaarten, echte lucide-iconen), **2 geverifieerde cases** (SCP en VOZ) als losse blokken met één contentfoto ertussen, roster als tekst-pills, 3 geverifieerde testimonials, `<CTA />`. De filterbare case-viewer en de duplicaat-werkwijze zijn verwijderd. **Volgorde is bewust:** de cases staan vóór de roster omdat ze het sterkste bewijs zijn; de roster is een opsomming en volgt daarna | `src/components/ClientsPage.tsx` |
+| Opdrachtgevers | Compleet — Hero, doelgroepen-grid (6 kaarten, echte lucide-iconen), **2 geverifieerde cases** (SCP en VOZ) als losse blokken direct onder elkaar (de foto die ertussen stond is in nov. 2026 naar Home verhuisd, zie Contentfoto hieronder), roster als tekst-pills, 3 geverifieerde testimonials, `<CTA />`. De filterbare case-viewer en de duplicaat-werkwijze zijn verwijderd. **Volgorde is bewust:** de cases staan vóór de roster omdat ze het sterkste bewijs zijn; de roster is een opsomming en volgt daarna | `src/components/ClientsPage.tsx` |
 | Contact | Compleet — Hero met staand portret + twee CTA's, en het formulier met de "Liever direct contact"-kolom. Quick-contact-kaarten en de bedrijfsgegevens-sectie zijn verwijderd; die gegevens staan nu in de footer | `src/components/ContactPage.tsx` + `ContactForm` in `Sections.tsx` |
 
 **Afbeeldingen:** `betty-portret.jpg` wordt gebruikt op zowel Over mij als Contact. Waar nog een `loremflickr`/`picsum`-fallback via `onError` in een `<img>` staat: **wijzig die fallback-logica niet**, vervang alleen het bestand zodra Betty een foto aanlevert.
 
-**Contentfoto (niet-hero) — apart patroon, verwar het niet met de hero-foto.** Een beeld midden in een contentsectie krijgt géén `HeroPhotoBlobs` en géén `bg-primary-50`-kader: de blobs zijn de signatuur van de hero's en verwateren als ze elders terugkomen. Het patroon is `rounded-[32px] object-cover` + `loading="lazy"`, zoals de portretfoto in de Over mij-sectie van `Sections.tsx`. Op `ClientsPage` staat de tweede toepassing: een `<figure>` tussen de twee cases, `max-w-3xl mx-auto`, met een `figcaption` in `text-sm text-neutral-700 text-center`.
+**Contentfoto (niet-hero) — apart patroon, verwar het niet met de hero-foto.** Een beeld midden in een contentsectie krijgt géén `HeroPhotoBlobs` en géén `bg-primary-50`-kader: de blobs zijn de signatuur van de hero's en verwateren als ze elders terugkomen. Het patroon is `rounded-[32px] object-cover` + `loading="lazy"`, zoals de foto in de Over mij-sectie van `Sections.tsx`. De tweede toepassing staat in `ParentGroups` op Home: een `<figure>` met `figcaption` in `text-sm text-neutral-700`, op desktop `lg:sticky lg:top-32` (zelfde patroon als de motto-kaart op Over mij) zodat de foto meeloopt naast de langere tekstkolom.
 
-Twee dingen die daar bewust afwijken:
-- **`aspect-[16/9]` in plaats van de site-brede `aspect-[4/3]`** — het bronbestand `betty-clients-groep.png` is 550×304. In een 4:3-kader zou het bijgesneden of opgerekt worden. Stem de ratio af op het bestand, forceer niet 4:3.
-- **Bescheiden breedte (`max-w-3xl`, smaller dan de case-kaarten eromheen)** — 550px bronbreedte houdt niet over de volle kolombreedte. Vergroot dit beeld niet zonder een hogere-resolutie bestand.
-
-De foto is een **rustpunt**, geen case-illustratie: hij staat tussen de SCP- en VOZ-case en hoort bij geen van beide. De caption is daarom bewust algemeen ("Een bijeenkomst met deelnemers…") en mag geen organisatie noemen — dat zou een feitelijke claim zijn die niet herleidbaar is tot een bron. Zie de broncommentaar-regel bovenaan `ClientsPage.tsx`.
+- **Stem de aspect-ratio af op het bronbestand, forceer niet 4:3.** `betty-clients-groep.png` is 2048×1271, dus `aspect-[8/5]`.
+- **Een contentfoto moet bij de tekst ernaast horen.** Deze foto (moedergroep Zwijndrecht, oudercursus Opvoeden&Zo, met Mix Support) stond eerder als "rustpunt" tussen de SCP- en VOZ-case op `ClientsPage`. Een samenwerkingspartner wees erop dat een groep moeders naast een onderzoekscase voor het SCP leest als illustratie van dat onderzoek, wat niet klopt. Zet een foto daarom niet als neutraal rustpunt tussen inhoud waar hij niet bij hoort.
+- **Alt-teksten beschrijven wat er echt op staat.** De hero van `ClientsPage` (`betty-groep.png`) toont dezelfde moedergroep; de alt-tekst zei "een groep professionals" en is gecorrigeerd.
 
 **Per-pagina meta:** de site heeft geen router. `src/usePageMeta.ts` zet `document.title` + meta-description per pagina en zet bij unmount de site-defaults terug — een nieuwe pagina die dat niet aanroept, houdt anders de titel van de vorige pagina. `src/components/JsonLd.tsx` levert de `JsonLd`-helper en de gedeelde `PROVIDER`-entiteit; elke subpagina hangt zijn schema daaraan op (Service / Person / CreativeWork / ContactPage + ContactPoint).
 
@@ -274,10 +272,10 @@ De foto is een **rustpunt**, geen case-illustratie: hij staat tussen de SCP- en 
 
 **Wel baseren op `docs/betty-profiel.md`**, specifiek Betty's eigen woordkeuze uit haar document en LinkedIn:
 - Rustig, persoonlijk, professioneel — geen overdreven marketingtaal
-- Concreet en praktijkgericht ("Wat Betty concreet doet" in plaats van vage beloftes)
+- Concreet en praktijkgericht ("Wat ik concreet doe" in plaats van vage beloftes)
 - Vermijd AI-clichés: "unlock", "elevate your journey", "empower", "seamless", "revolutionize"
 - Korte, heldere zinnen; vakjargon alleen waar functioneel (bijv. "cultuursensitief", "casuïstiek" zijn oké — dat is haar eigen vocabulaire)
-- Persoonlijke ik-vorm waar het over Betty zelf gaat (zoals nu al gebeurt: "Ik ondersteun...", "Mijn aanpak is...")
+- **Ik-vorm, overal.** Betty spreekt zelf op haar site: "Ik ondersteun…", "Wat ik concreet doe", "Waarmee kan ik je helpen?". Een bezoeker merkte op dat de site wisselde tussen "ik" en "Betty doet…"; dat is in nov. 2026 rechtgetrokken op alle pagina's en in nl/en/de. Derde persoon alleen waar een ander over Betty spreekt (testimonials), in meta-titels/-beschrijvingen en schema (zoekresultaten), en in alt-teksten. Haar naam staat één keer uitgelegd: "Ik ben Bet-El Teklemariam, voor de meeste mensen Betty" (Home, Over mij-teaser), omdat testimonials "Bet-El" gebruiken en de rest van de site "Betty".
 
 ## 8. Gebruiksregel
 

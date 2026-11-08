@@ -15,7 +15,7 @@
     "items": [
       {
         "title": "Gemeinden & Behörden",
-        "desc": "Beratung und Begleitung rund um Integration, Teilhabe und Fragen im sozialen Bereich."
+        "desc": "Müttergruppen für eritreische Eltern sowie Beratung und Begleitung rund um Integration, Teilhabe und Fragen im sozialen Bereich."
       },
       {
         "title": "Pflege & Hilfeleistung",
@@ -59,8 +59,7 @@
         "approach": "Ich meldete mich im Juni 2015 aus eigener Initiative bei VOZ. Ich half eritreischen Geflüchteten bei Integrations- und Teilhabeaktivitäten, über die wöchentliche Sprechstunde und darüber hinaus durch Hausbesuche und telefonischen Kontakt. Ich arbeitete als Dolmetscherin für niederländischsprachige Kolleginnen und Kollegen sowie als selbstständige Betreuerin und brachte in den Teambesprechungen praktische Lösungen ein.",
         "result": "Das VOZ-Team erhielt das Wissen und die Fähigkeiten, um eritreische Neuankömmlinge beim Aufbau eines Lebens in den Niederlanden zu begleiten."
       }
-    },
-    "photoCaption": "Ein Treffen mit Teilnehmenden, bei dem Aufklärung und offener Austausch zusammenkommen."
+    }
   },
   "roster": {
     "heading": "Organisationen, mit denen ich zusammengearbeitet habe",
@@ -79,17 +78,18 @@
       "VOZ",
       "GGD (Gesundheitsamt)",
       "Parnassia Groep",
+      "Mix Support",
       "Verschiedene Gemeinden"
     ]
   },
   "testimonials": {
     "heading": "Was Auftraggeber sagen",
-    "intro": "Erfahrungen von Organisationen und Fachkräften, die mit Betty zusammengearbeitet haben.",
+    "intro": "Erfahrungen von Organisationen und Fachkräften, die mit mir zusammengearbeitet haben.",
     "items": [
       {
         "quote": "Ich erlebe Bet-El als eine integre und sehr zuverlässige Fachkraft, die als kulturelle Vermittlerin und Dolmetscherin/Übersetzerin eine wichtige Rolle spielt. In der Zusammenarbeit ist sie angenehm im Umgang, offen für unterschiedliche Perspektiven und denkt stets konstruktiv mit. Sie hält Absprachen konsequent ein, ist flexibel in ihrer Herangehensweise und liefert oft mehr als erwartet. Ihr Engagement und ihre Sorgfalt machen sie zu einer wertvollen Partnerin.",
         "name": "Monique Haveman",
-        "sub": ""
+        "sub": "Mix Support"
       },
       {
         "quote": "Betty ist unglaublich zuverlässig. Man spürt, dass sie ihre Arbeit mit Liebe und Hingabe macht. Wie keine andere hat sie ein Gespür für die Hindernisse, mit denen Geflüchtete konfrontiert sind.",

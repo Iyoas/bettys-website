@@ -86,7 +86,7 @@ Ze wordt ingeschakeld wanneer **standaardaanpakken niet voldoende zijn** en er b
 
 ## 6. Diensten
 
-De site heeft nu 4 diensten (Begeleiding, Culturele bemiddeling, Culturele vertaling & advies, Workshops & voorlichting). Het Word-document beschrijft ze in 3 hoofdcategorieën die er deels mee overlappen, deels aanvullen:
+De site heeft nu 5 diensten (Begeleiding, Moedergroepen, Culturele bemiddeling, Culturele vertaling & advies, Workshops & voorlichting). Moedergroepen kwam erbij in nov. 2026, zie §13. Het Word-document beschrijft ze in 3 hoofdcategorieën die er deels mee overlappen, deels aanvullen:
 
 ### A. Training & kennisdeling
 Trainingen, workshops en voorlichting voor professionals/teams die met Eritrese doelgroepen werken. Combineert culturele duiding met praktijkervaring.
@@ -142,7 +142,9 @@ VluchtelingenWerk, Open Embassy, Raad voor de Kinderbescherming (Overijssel), Op
 GGD, ARQ Centrum '45 *(mogelijk dezelfde als "Centrum '45" uit document — check volledige naam met Betty)*, Parnassia Groep, gemeenten (algemeen)
 
 **Samengevoegde, ontdubbelde lijst:**
-COA · Nidos · VluchtelingenWerk Nederland · Open Embassy · Raad voor de Kinderbescherming (Overijssel) · Openbaar Ministerie · Verwey-Jonker Instituut · Sociaal en Cultureel Planbureau (SCP) · ARQ Centrum '45 · Het JIT · VOZ · GGD · Parnassia Groep · diverse gemeenten
+COA · Nidos · VluchtelingenWerk Nederland · Open Embassy · Raad voor de Kinderbescherming (Overijssel) · Openbaar Ministerie · Verwey-Jonker Instituut · Sociaal en Cultureel Planbureau (SCP) · ARQ Centrum '45 · Het JIT · VOZ · GGD · Parnassia Groep · Mix Support · diverse gemeenten
+
+*Mix Support toegevoegd in nov. 2026 op uitdrukkelijk verzoek van Monique Haveman (zie §13).*
 
 ---
 
@@ -221,4 +223,42 @@ Betty meldde zich in **juni 2015** uit eigen beweging bij VOZ om te helpen bij d
 
 ---
 
-*Dit document is samengesteld uit: LinkedIn-profiel (bet-el-teklemariam-b1896b165), Word-document "werkzaamheden_Bet-El_Teklemariam_2e_versie.docx", en de bestaande website-componenten (AboutPage, ServicesPage, ClientsPage). Alle openstaande vragen zijn bevestigd door Betty. Laatst bijgewerkt: 12 juli 2026.*
+## 13. Moedergroepen & Eritrese ouders bereiken (feedback samenwerkingspartners, nov. 2026)
+
+**Bron:** schriftelijke feedback op de website van **Monique Haveman** (Mix Support, al langer
+samenwerkingspartner én testimonial-gever, §9) en **Domenica** (netwerk van Betty), doorgestuurd door
+Betty. Aangevuld met wat op de groepsfoto's in `Betty-website/public/images/` zichtbaar is
+(`betty-clients-groep.png`, `betty-groep.png`).
+
+**Feiten die hieruit volgen (op de site gebruikt):**
+- **Moedergroepen** zijn een vast onderdeel van Betty's werk en volgens Monique "voor veel gemeenten
+  een goed middel". Op de site nu een eigen dienst ("Moedergroepen") en een eigen sectie op Home.
+- **Mix Support** is samenwerkingspartner. Monique gaf expliciet toestemming om Mix Support als
+  samenwerkingspartner op de site te zetten.
+- **Zwijndrecht**: moedergroep met Eritrese moeders. De certificaten op de foto tonen de
+  **oudercursus Opvoeden&Zo** ("een cursus over het opvoeden van kinderen van 4 tot ongeveer 12 jaar"),
+  bij de gemeente Zwijndrecht, organisatie Mix Support, gedateerd maart 2025.
+- **Vier gemeenten**: Monique schrijft dat Betty "inmiddels al in 4 gemeenten" ervaring heeft,
+  "tenminste met mij" — dus vier gemeenten samen met Mix Support (het totaal kan hoger zijn).
+- **Haar kracht volgens beide partners:** instanties vinden de Eritrese groep moeilijk bereikbaar
+  ("weinig toegankelijk", "onzichtbaar tot er dingen verkeerd lopen") en weten niet hoe ze het moeten
+  aanpakken; Betty krijgt dat contact wél en wint het vertrouwen van ouders, vrouwen en jongeren.
+- **Wat groepsbegeleiding oplevert (Monique):** kennis vergroten, empowerment, participatie,
+  isolement verminderen, sociale steun vergroten. Op de site vertaald naar "meer kennis en
+  zelfvertrouwen" i.p.v. "empowerment" (tone-of-voice, design system §7).
+
+**Nog bij Betty verifiëren:**
+- [ ] Welke vier gemeenten (en of ze bij naam genoemd mogen worden). Nu staat alleen Zwijndrecht op de site.
+- [ ] Zijn de groepen altijd moedergroepen, of ook gemengde oudergroepen / jongerengroepen? De site
+  spreekt nu van "moedergroepen en andere groepsbijeenkomsten".
+- [ ] Kloppen de voorbeeldthema's bij de groepen? Ze komen uit haar trainings- en gezinsthema's (§6-A/C) plus
+  de Opvoeden&Zo-cursus (opvoeden, grenzen stellen); vooral "mentale gezondheid en omgaan met trauma"
+  in een moedergroep moet Betty bevestigen.
+- [ ] Logo van Mix Support (voor de logostrip "Samenwerkingen met" op Home); nu alleen als tekst in
+  de roster op de Opdrachtgevers-pagina.
+- [ ] Concrete resultaten per groep (aantal deelnemers, afgeronde cursussen, citaat van een
+  deelnemer of gemeente) — dat zou de sectie van "belofte" naar "bewijs" tillen.
+
+---
+
+*Dit document is samengesteld uit: LinkedIn-profiel (bet-el-teklemariam-b1896b165), Word-document "werkzaamheden_Bet-El_Teklemariam_2e_versie.docx", de bestaande website-componenten (AboutPage, ServicesPage, ClientsPage) en de feedback van samenwerkingspartners uit §13. De vragen in §12 zijn bevestigd door Betty; die in §13 staan nog open. Laatst bijgewerkt: 8 november 2026.*

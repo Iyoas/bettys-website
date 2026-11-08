@@ -26,32 +26,13 @@ import {
 } from "lucide-react";
 import { WhatsappLogo as WhatsappLogoIcon } from "@phosphor-icons/react";
 import { useTranslation } from "react-i18next";
-import { WHATSAPP_URL, CTA, HeroPhotoBlobs } from "./Sections";
+import { WHATSAPP_URL, CTA, HeroPhotoBlobs, TopicGrid } from "./Sections";
 import { JsonLd, getProvider } from "./JsonLd";
 import { usePageMeta } from "../usePageMeta";
 import { useLangNav } from "../i18n/useLangNav";
 import { buildPath } from "../i18n/routes";
 
-type Topic = { label: string; icon: ReactNode };
-
-/** Compacte onderwerp-kaarten in een grid — vervangt de vinkjeslijst per dienst. */
-const TopicGrid = ({ title, topics, cardClass }: { title: string; topics: Topic[]; cardClass: string }) => (
-  <div className="space-y-6">
-    <p className="font-display text-sm font-bold text-primary-500 uppercase tracking-widest">{title}</p>
-    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-      {topics.map((topic) => (
-        <div key={topic.label} className={`${cardClass} w-full rounded-2xl p-4 flex items-center gap-3 h-full`}>
-          <div className="w-9 h-9 bg-secondary-100 rounded-full flex items-center justify-center shrink-0 text-primary-500">
-            {topic.icon}
-          </div>
-          <span className="text-sm font-medium text-neutral-800 leading-snug break-words">{topic.label}</span>
-        </div>
-      ))}
-    </div>
-  </div>
-);
-
-/** Doelgroep-tags onder een dienst. Categorieën komen uit docs/betty-profiel.md §7. */
+/** Tag-rij onder een dienst: doelgroepen (docs/betty-profiel.md §7), of bij de moedergroepen wat het oplevert. */
 const AudienceTags = ({ title, tags, tagClass }: { title: string; tags: string[]; tagClass: string }) => (
   <div className="space-y-4">
     <p className="font-display text-sm font-bold text-primary-500 uppercase tracking-widest">{title}</p>
@@ -72,6 +53,14 @@ const TOPIC_ICONS: Record<string, ReactNode[]> = {
     <HeartPulse size={18} strokeWidth={1.5} />,
     <ShieldAlert size={18} strokeWidth={1.5} />,
     <Compass size={18} strokeWidth={1.5} />,
+    <Route size={18} strokeWidth={1.5} />
+  ],
+  moedergroepen: [
+    <Sprout size={18} strokeWidth={1.5} />,
+    <Globe size={18} strokeWidth={1.5} />,
+    <MessagesSquare size={18} strokeWidth={1.5} />,
+    <HeartPulse size={18} strokeWidth={1.5} />,
+    <MessageCircle size={18} strokeWidth={1.5} />,
     <Route size={18} strokeWidth={1.5} />
   ],
   "culturele-bemiddeling": [
@@ -102,9 +91,78 @@ const TOPIC_ICONS: Record<string, ReactNode[]> = {
 
 const JUMP_NAV_ICONS: Record<string, ReactNode> = {
   begeleiding: <HandshakeIcon size={18} strokeWidth={1.5} />,
+  moedergroepen: <UsersRound size={18} strokeWidth={1.5} />,
   "culturele-bemiddeling": <BridgeIcon size={18} strokeWidth={1.5} />,
   "culturele-vertaling": <Languages size={18} strokeWidth={1.5} />,
   "workshops-voorlichting": <PresentationIcon size={18} strokeWidth={1.5} />
+};
+
+const SERVICE_IDS = ["begeleiding", "moedergroepen", "culturele-bemiddeling", "culturele-vertaling", "workshops-voorlichting"] as const;
+type ServiceId = (typeof SERVICE_IDS)[number];
+
+/** Welke tag-rij een dienst toont. De moedergroepen tonen wat het oplevert: dat is waar gemeenten op inkopen. */
+const TAGS_KEY: Record<ServiceId, "audience" | "outcomes"> = {
+  begeleiding: "audience",
+  moedergroepen: "outcomes",
+  "culturele-bemiddeling": "audience",
+  "culturele-vertaling": "audience",
+  "workshops-voorlichting": "audience"
+};
+
+/**
+ * Achtergrondritme per sectie, op volgorde van de pagina. Mobiel staat de witte jump-nav boven
+ * de eerste dienst, desktop direct de grijze hero; daarom lopen de twee ritmes tegengesteld.
+ * Kaarten, tags en knoppen krijgen steeds de tegenovergestelde kleur van hun sectie (design system §3).
+ */
+const rhythm = (i: number) =>
+  i % 2 === 0
+    ? { section: "bg-neutral-50 lg:bg-white", card: "bg-white lg:bg-neutral-50" }
+    : { section: "bg-white lg:bg-neutral-50", card: "bg-neutral-50 lg:bg-white" };
+
+// `key` in de props-type: zelfde workaround als in ui/BlurFade.tsx, anders weigert tsc de key-prop.
+const ServiceSection = ({ id, index }: { id: ServiceId; index: number; key?: string }) => {
+  const { t } = useTranslation("services");
+  const { goTo } = useLangNav();
+  const { section, card } = rhythm(index);
+  const tagsKey = TAGS_KEY[id];
+
+  return (
+    <section id={id} className={`scroll-mt-28 py-16 md:py-20 ${section}`}>
+      <div className="container-custom space-y-8">
+        <div className="space-y-4">
+          <div className="space-y-4">
+            <h2 className="text-[38px] font-bold text-primary-400 leading-tight break-words hyphens-auto">{t(`${id}.title`)}</h2>
+            <div className="h-1 w-16 bg-secondary-300 rounded-full" />
+          </div>
+          <p className="text-lg text-neutral-700 leading-[30px] max-w-3xl">
+            {t(`${id}.intro`)}
+          </p>
+        </div>
+
+        <TopicGrid
+          title={t(`${id}.topicsTitle`)}
+          cardClass={card}
+          topics={(t(`${id}.topics`, { returnObjects: true }) as string[]).map((label, i) => ({ label, icon: TOPIC_ICONS[id][i] }))}
+        />
+
+        <AudienceTags
+          title={t(`${id}.${tagsKey}Title`)}
+          tagClass={card}
+          tags={t(`${id}.${tagsKey}`, { returnObjects: true }) as string[]}
+        />
+
+        <div>
+          <button
+            onClick={() => goTo("contact")}
+            className={`${card} px-8 py-4 rounded-full text-primary-500 font-display font-medium text-lg flex items-center gap-2 hover:brightness-95 transition-all cursor-pointer`}
+          >
+            {t(`${id}.cta`)}
+            <ArrowRight className="w-5 h-5" />
+          </button>
+        </div>
+      </div>
+    </section>
+  );
 };
 
 type Step = { title: string; desc: string };
@@ -148,7 +206,7 @@ const WerkwijzeSteps = ({ steps }: { steps: Step[] }) => {
                 </div>
                 <div
                   className={`w-full h-full rounded-[24px] p-6 border transition-colors duration-500 ease-in-out ${
-                    isActive ? "bg-primary-50 border-secondary-300" : "bg-white border-transparent"
+                    isActive ? "bg-primary-50 border-secondary-300" : "bg-neutral-50 border-transparent"
                   }`}
                 >
                   <h3 className="text-xl font-bold text-primary-500 mb-2">{item.title}</h3>
@@ -188,7 +246,7 @@ const WerkwijzeSteps = ({ steps }: { steps: Step[] }) => {
               <div
                 className={`flex-1 rounded-[20px] p-5 border transition-colors duration-500 ease-in-out ${
                   isLast ? "" : "mb-6"
-                } ${isActive ? "bg-primary-50 border-secondary-300" : "bg-neutral-50 border-transparent"}`}
+                } ${isActive ? "bg-primary-50 border-secondary-300" : "bg-white border-transparent"}`}
               >
                 <h3 className="text-lg font-bold text-primary-500 mb-1">{item.title}</h3>
                 <p className="text-neutral-700 leading-relaxed break-words">{item.desc}</p>
@@ -206,15 +264,16 @@ export const ServicesPage = () => {
   const { t: tc } = useTranslation("common");
   const { lang, goTo } = useLangNav();
   usePageMeta(t("meta.title"), t("meta.description"), lang, "services");
+  const customRhythm = rhythm(SERVICE_IDS.length);
+  const werkwijzeRhythm = rhythm(SERVICE_IDS.length + 1);
 
-  const serviceIds = ["begeleiding", "culturele-bemiddeling", "culturele-vertaling", "workshops-voorlichting"] as const;
   const provider = getProvider(tc);
 
   const SERVICE_SCHEMA = {
     "@context": "https://schema.org",
     "@graph": [
       provider,
-      ...serviceIds.map((id) => ({
+      ...SERVICE_IDS.map((id) => ({
         "@type": "Service",
         "@id": `https://bettyteklemariam.nl${buildPath(lang, "services")}#${id}`,
         name: t(`schema.${id}.name`),
@@ -289,7 +348,7 @@ export const ServicesPage = () => {
         <div className="container-custom space-y-5">
           <p className="font-display text-sm font-bold text-primary-500 uppercase tracking-widest">{t("jumpNav.label")}</p>
           <div className="flex flex-wrap gap-3">
-            {serviceIds.map((id) => (
+            {SERVICE_IDS.map((id) => (
               <button
                 key={id}
                 onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })}
@@ -303,156 +362,12 @@ export const ServicesPage = () => {
         </div>
       </nav>
 
-      {/* Dienst 1 — Begeleiding */}
-      <section id="begeleiding" className="scroll-mt-28 py-16 md:py-20 bg-neutral-50 lg:bg-white">
-        <div className="container-custom space-y-8">
-          <div className="space-y-4">
-            <div className="space-y-4">
-              <h2 className="text-[38px] font-bold text-primary-400 leading-tight">{t("begeleiding.title")}</h2>
-              <div className="h-1 w-16 bg-secondary-300 rounded-full" />
-            </div>
-            <p className="text-lg text-neutral-700 leading-[30px] max-w-3xl">
-              {t("begeleiding.intro")}
-            </p>
-          </div>
-
-          <TopicGrid
-            title={t("begeleiding.topicsTitle")}
-            cardClass="bg-white lg:bg-neutral-50"
-            topics={(t("begeleiding.topics", { returnObjects: true }) as string[]).map((label, i) => ({ label, icon: TOPIC_ICONS.begeleiding[i] }))}
-          />
-
-          <AudienceTags
-            title={t("begeleiding.audienceTitle")}
-            tagClass="bg-white lg:bg-neutral-50"
-            tags={t("begeleiding.audience", { returnObjects: true }) as string[]}
-          />
-
-          <div>
-            <button
-              onClick={() => goTo("contact")}
-              className="bg-white lg:bg-neutral-50 px-8 py-4 rounded-full text-primary-500 font-display font-medium text-lg flex items-center gap-2 hover:brightness-95 transition-all cursor-pointer"
-            >
-              {t("begeleiding.cta")}
-              <ArrowRight className="w-5 h-5" />
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* Dienst 2 — Culturele bemiddeling */}
-      <section id="culturele-bemiddeling" className="scroll-mt-28 py-16 md:py-20 bg-white lg:bg-neutral-50">
-        <div className="container-custom space-y-8">
-          <div className="space-y-4">
-            <div className="space-y-4">
-              <h2 className="text-[38px] font-bold text-primary-400 leading-tight">{t("culturele-bemiddeling.title")}</h2>
-              <div className="h-1 w-16 bg-secondary-300 rounded-full" />
-            </div>
-            <p className="text-lg text-neutral-700 leading-[30px] max-w-3xl">
-              {t("culturele-bemiddeling.intro")}
-            </p>
-          </div>
-
-          <TopicGrid
-            title={t("culturele-bemiddeling.topicsTitle")}
-            cardClass="bg-neutral-50 lg:bg-white"
-            topics={(t("culturele-bemiddeling.topics", { returnObjects: true }) as string[]).map((label, i) => ({ label, icon: TOPIC_ICONS["culturele-bemiddeling"][i] }))}
-          />
-
-          <AudienceTags
-            title={t("culturele-bemiddeling.audienceTitle")}
-            tagClass="bg-neutral-50 lg:bg-white"
-            tags={t("culturele-bemiddeling.audience", { returnObjects: true }) as string[]}
-          />
-
-          <div>
-            <button
-              onClick={() => goTo("contact")}
-              className="bg-neutral-50 lg:bg-white px-8 py-4 rounded-full text-primary-500 font-display font-medium text-lg flex items-center gap-2 hover:brightness-95 transition-all cursor-pointer"
-            >
-              {t("culturele-bemiddeling.cta")}
-              <ArrowRight className="w-5 h-5" />
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* Dienst 3 — Culturele vertaling */}
-      <section id="culturele-vertaling" className="scroll-mt-28 py-16 md:py-20 bg-neutral-50 lg:bg-white">
-        <div className="container-custom space-y-8">
-          <div className="space-y-4">
-            <div className="space-y-4">
-              <h2 className="text-[38px] font-bold text-primary-400 leading-tight">{t("culturele-vertaling.title")}</h2>
-              <div className="h-1 w-16 bg-secondary-300 rounded-full" />
-            </div>
-            <p className="text-lg text-neutral-700 leading-[30px] max-w-3xl">
-              {t("culturele-vertaling.intro")}
-            </p>
-          </div>
-
-          <TopicGrid
-            title={t("culturele-vertaling.topicsTitle")}
-            cardClass="bg-white lg:bg-neutral-50"
-            topics={(t("culturele-vertaling.topics", { returnObjects: true }) as string[]).map((label, i) => ({ label, icon: TOPIC_ICONS["culturele-vertaling"][i] }))}
-          />
-
-          <AudienceTags
-            title={t("culturele-vertaling.audienceTitle")}
-            tagClass="bg-white lg:bg-neutral-50"
-            tags={t("culturele-vertaling.audience", { returnObjects: true }) as string[]}
-          />
-
-          <div>
-            <button
-              onClick={() => goTo("contact")}
-              className="bg-white lg:bg-neutral-50 px-8 py-4 rounded-full text-primary-500 font-display font-medium text-lg flex items-center gap-2 hover:brightness-95 transition-all cursor-pointer"
-            >
-              {t("culturele-vertaling.cta")}
-              <ArrowRight className="w-5 h-5" />
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* Dienst 4 — Workshops & voorlichting */}
-      <section id="workshops-voorlichting" className="scroll-mt-28 py-16 md:py-20 bg-white">
-        <div className="container-custom space-y-8">
-          <div className="space-y-4">
-            <div className="space-y-4">
-              <h2 className="text-[38px] font-bold text-primary-400 leading-tight">{t("workshops-voorlichting.title")}</h2>
-              <div className="h-1 w-16 bg-secondary-300 rounded-full" />
-            </div>
-            <p className="text-lg text-neutral-700 leading-[30px] max-w-3xl">
-              {t("workshops-voorlichting.intro")}
-            </p>
-          </div>
-
-          <TopicGrid
-            title={t("workshops-voorlichting.topicsTitle")}
-            cardClass="bg-neutral-50"
-            topics={(t("workshops-voorlichting.topics", { returnObjects: true }) as string[]).map((label, i) => ({ label, icon: TOPIC_ICONS["workshops-voorlichting"][i] }))}
-          />
-
-          <AudienceTags
-            title={t("workshops-voorlichting.audienceTitle")}
-            tagClass="bg-neutral-50"
-            tags={t("workshops-voorlichting.audience", { returnObjects: true }) as string[]}
-          />
-
-          <div>
-            <button
-              onClick={() => goTo("contact")}
-              className="bg-neutral-50 px-8 py-4 rounded-full text-primary-500 font-display font-medium text-lg flex items-center gap-2 hover:brightness-95 transition-all cursor-pointer"
-            >
-              {t("workshops-voorlichting.cta")}
-              <ArrowRight className="w-5 h-5" />
-            </button>
-          </div>
-        </div>
-      </section>
+      {SERVICE_IDS.map((id, i) => (
+        <ServiceSection key={id} id={id} index={i} />
+      ))}
 
       {/* Samenwerking op maat */}
-      <section className="py-16 md:py-20 bg-neutral-50 lg:bg-white">
+      <section className={`py-16 md:py-20 ${customRhythm.section}`}>
         <div className="container-custom space-y-8">
           <div className="space-y-4">
             <h2 className="text-[38px] font-bold text-primary-400 leading-tight">{t("custom.title")}</h2>
@@ -464,7 +379,7 @@ export const ServicesPage = () => {
           <div>
             <button
               onClick={() => goTo("contact")}
-              className="bg-white lg:bg-neutral-50 px-8 py-4 rounded-full text-primary-500 font-display font-medium text-lg flex items-center gap-2 hover:brightness-95 transition-all cursor-pointer"
+              className={`${customRhythm.card} px-8 py-4 rounded-full text-primary-500 font-display font-medium text-lg flex items-center gap-2 hover:brightness-95 transition-all cursor-pointer`}
             >
               {t("custom.cta")}
               <ArrowRight className="w-5 h-5" />
@@ -474,7 +389,7 @@ export const ServicesPage = () => {
       </section>
 
       {/* Werkwijze */}
-      <section id="werkwijze" className="scroll-mt-28 py-16 md:py-20 bg-white lg:bg-neutral-50">
+      <section id="werkwijze" className={`scroll-mt-28 py-16 md:py-20 ${werkwijzeRhythm.section}`}>
         <div className="container-custom space-y-4 mb-16">
           <h2 className="text-[38px] font-bold text-primary-400 leading-tight">{t("werkwijze.heading")}</h2>
           <p className="text-lg text-neutral-700 max-w-2xl leading-relaxed">

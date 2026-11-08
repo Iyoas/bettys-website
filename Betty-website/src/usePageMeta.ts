@@ -3,9 +3,9 @@ import { LANGUAGES, buildPath, type Lang, type PageKey } from "./i18n/routes";
 
 export const SITE_URL = "https://bettyteklemariam.nl";
 
-export const SITE_TITLE = "Betty Teklemariam — intercultureel adviseur en bemiddelaar";
+export const SITE_TITLE = "Betty Teklemariam — intercultureel adviseur Eritrese gemeenschap";
 export const SITE_DESCRIPTION =
-  "Betty Teklemariam is intercultureel adviseur en bemiddelaar tussen Eritrese gemeenschappen en Nederlandse organisaties: begeleiding, culturele bemiddeling, culturele vertaling en workshops.";
+  "Betty Teklemariam helpt gemeenten en organisaties Eritrese ouders, vrouwen en jongeren te bereiken en te begeleiden: moedergroepen, bemiddeling en training.";
 
 const HTML_LANG: Record<Lang, string> = { nl: "nl", en: "en", de: "de" };
 
