@@ -391,7 +391,7 @@ export const ParentGroups = () => {
       <div className="container-custom grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
         <figure className="space-y-3 lg:sticky lg:top-32">
           <img
-            src="/images/betty-clients-groep.png"
+            src="/images/betty-clients-groep.webp"
             alt={t("groups.photoAlt")}
             className="w-full h-auto rounded-[32px] object-cover aspect-[8/5]"
             loading="lazy"
